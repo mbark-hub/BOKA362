@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BOKA HUB</title>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --main-bg: #0b0b1a;
+            --accent: #8a2be2;
+            --card-bg: #16162d;
+            --red-btn: #cc0000;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--main-bg);
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 24px; font-weight: bold; color: var(--accent); }
+
+        /* Container */
+        .container { padding: 20px; max-width: 500px; margin: auto; }
+
+        .boka-img {
+            width: 200px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--accent);
+        }
+
+        h1 { font-size: 40px; margin: 10px 0; color: white; }
+
+        /* Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: var(--card-bg);
+            padding: 25px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .item-card i { font-size: 30px; color: var(--accent); margin-bottom: 10px; }
+
+        /* Pages System */
+        .page { display: none; padding-top: 20px; }
+        .active-page { display: block; animation: fadeIn 0.3s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Features List */
+        .info-list {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: right;
+            margin: 20px 0;
+        }
+
+        .info-item { margin: 10px 0; font-size: 14px; }
+        .info-item i { color: #00ffff; margin-left: 8px; }
+
+        /* Install Button */
+        .btn-red {
+            background: linear-gradient(to right, #ff4b2b, #ff416c);
+            color: white;
+            padding: 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            float: left;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">BOKA</div>
+    <i class="fas fa-bars"></i>
+</header>
+
+<div class="container">
+    
+    <!-- الصفحة الرئيسية -->
+    <div id="home" class="page active-page">
+        <h1>BOKA</h1>
+        <!-- صورة BOKA المطلوبة -->
+        <img src="https://i.ibb.co/LzfS0m8W/BOKA-image.png" class="boka-img" alt="BOKA">
+        <p>مرحباً بكم في موقع BOKA</p>
+
+        <div class="menu-grid">
+            <div class="item-card" onclick="openPage('android')">
+                <i class="fab fa-android"></i>
+                <div>تطبيقات Android</div>
+                <small style="font-size: 10px; opacity: 0.6;">هاك روبلوكس</small>
+            </div>
+            <div class="item-card" onclick="openPage('security')">
+                <i class="fas fa-shield-alt"></i>
+                <div>حماية وأمان</div>
+                <small style="font-size: 10px; opacity: 0.6;">تطبيقات آمنة وموثوقة</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة الحماية -->
+    <div id="security" class="page">
+        <button class="close-btn" onclick="openPage('home')">✕</button>
+        <h1>BOKA</h1>
+        <img src="https://i.ibb.co/LzfS0m8W/BOKA-image.png" class="boka-img">
+        <p>خدمة شراء شهايد المطورين للايفون بأفضل الأسعار!</p>
+        <div class="info-list">
+            <h3 style="text-align: center;">لماذا تشتري شهادة؟</h3>
+            <div class="info-item"><i class="fas fa-check"></i> تثبيت تطبيقات بلس والألعاب المهكرة</div>
+            <div class="info-item"><i class="fas fa-check"></i> شهادة تدوم لمدة سنة كاملة</div>
+            <div class="info-item"><i class="fas fa-check"></i> دعم فني متواصل</div>
+        </div>
+    </div>
+
+    <!-- صفحة الأندرويد -->
+    <div id="android" class="page">
+        <button class="close-btn" onclick="openPage('home')">✕</button>
+        <h2 style="margin-top: 40px;">اختر ما تريد لـ Android</h2>
+        <div class="item-card" style="margin-top: 20px;" onclick="openPage('delta')">
+            <i class="fas fa-bolt"></i>
+            <h3>هاك روبلوكس</h3>
+            <p>جميع هاكات الإكسيكيوتر</p>
+        </div>
+    </div>
+
+    <!-- صفحة دلتا النهائية -->
+    <div id="delta" class="page">
+        <button class="close-btn" onclick="openPage('android')">✕</button>
+        <img src="https://delta-executor.com/wp-content/uploads/2023/11/Delta-Executor-APK.png" style="width: 150px; margin-top: 20px;">
+        <h2>مميزات هاك دلتا</h2>
+        <div class="info-list">
+            <div class="info-item"><i class="fas fa-bolt"></i> من اقوى الهاكات حمايةً</div>
+            <div class="info-item"><i class="fas fa-key"></i> سهولة الحصول على المفتاح</div>
+            <div class="info-item"><i class="fas fa-search"></i> يمكنك بحث السكربتات فيه</div>
+        </div>
+        <a href="https://www.mediafire.com/file/v6sogoz9kn9iduw/Delta-2.716.875.apk/file" target="_blank" class="btn-red">
+            Delta Install <i class="fas fa-download"></i>
+        </a>
+    </div>
+
+</div>
+
+<script>
+    function openPage(id) {
+        // إخفاء كل الصفحات
+        const pages = document.getElementsByClassName('page');
+        for (let i = 0; i < pages.length; i++) {
+            pages[i].classList.remove('active-page');
+        }
+        // إظهار الصفحة المطلوبة
+        document.getElementById(id).classList.add('active-page');
+        // العودة لأعلى الصفحة تلقائياً
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
